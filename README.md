@@ -20,6 +20,7 @@ GitHub Pages cannot run `server.js`, so the page opens with a recording. Tap **G
 - **An airplanes.live API key**, requested from [airplanes.live](https://airplanes.live). It is saved only in your browser. Never commit it.
 - **A relay**: create a Cloudflare Worker, paste in `relay/worker.js`, check that `PAGE` is your own
   `https://<name>.github.io` (no path), deploy, then paste the Worker's address into the page.
+  It uses adsb.lol, because adsb.fi blocks requests from Cloudflare Workers.
 
 ## How it works
 
