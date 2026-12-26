@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flight tracker</title>
+<meta name="claude:search" content="A flight tracker map showing real aircraft as moving plane icons coloured by altitude, similar to Flightradar24. Search by flight number, registration or airport, filter by altitude, airline and type, and tap a plane for its route, speed, altitude and trail.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map of aircraft"></div>
+
+<header id="top" class="card">
+  <div id="head"><h1>Flight tracker</h1><button id="liveBtn" type="button" hidden>Go live</button></div>
+  <form id="search" role="search">
+    <input id="q" type="search" placeholder="Flight, registration or airport" aria-label="Search flights, registrations or airports" autocomplete="off" spellcheck="false">
+    <button id="filterBtn" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+  </form>
+  <ul id="results" hidden></ul>
+  <section id="filters" hidden aria-label="Filters">
+    <label>Airline or callsign starts with <input id="fCall" placeholder="BAW or BA"></label>
+    <label>Aircraft type starts with <input id="fType" placeholder="A32, B738"></label>
+    <fieldset>
+      <legend>Altitude, <span id="altText">any</span></legend>
+      <label>Lowest <input id="fLow" type="range" min="0" max="45000" step="1000" value="0"></label>
+      <label>Highest <input id="fHigh" type="range" min="0" max="45000" step="1000" value="45000"></label>
+    </fieldset>
+    <label class="tick"><input id="fGround" type="checkbox" checked> Aircraft on the ground</label>
+    <label class="tick"><input id="fLabels" type="checkbox" checked> Flight labels when zoomed in</label>
+    <label class="tick"><input id="fMetric" type="checkbox"> Metric units</label>
+    <button id="reset" type="button">Clear filters</button>
+  </section>
+</header>
+
+<aside id="panel" class="card" hidden aria-label="Details"></aside>
+
+<nav id="jump" aria-label="Go to a region"></nav>
+
+<footer id="bar" class="card">
+  <p id="status" role="status">Loading the map</p>
+  <div id="scale" aria-label="Icon colour shows altitude"></div>
+</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/leaflet-maplibre-gl.js"></script>
+<dialog id="connect" aria-labelledby="connectTitle">
+  <form id="connectForm">
+    <h2 id="connectTitle">Connect live flights</h2>
+    <p>Paste an <a href="https://airplanes.live" target="_blank" rel="noopener">airplanes.live</a> API key or the address of your relay. It is saved only in this browser.</p>
+    <input id="sourceValue" type="password" autocomplete="off" aria-label="API key or relay address" placeholder="Key or https:// address">
+    <p id="connectMsg" role="status"></p>
+    <div><button type="submit">Connect</button><button id="cancel" type="button">Cancel</button><button id="forget" type="button" hidden>Disconnect</button></div>
+  </form>
+</dialog>
+<script src="boot.js" type="module"></script>
+</body>
+</html>
